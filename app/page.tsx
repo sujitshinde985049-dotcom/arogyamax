@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CalendarCheck, Check, ShieldCheck, Stethoscope } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Check, Gauge, ShieldCheck, Stethoscope, Target } from 'lucide-react';
 import DoctorCard, { Doctor } from '@/components/DoctorCard';
 import { supabase } from '@/lib/supabase';
 import PremiumHero from '@/components/PremiumHero';
@@ -29,7 +29,7 @@ export default async function Home() {
 
       <section className="section" id="services">
         <div className="container">
-          <div className="section-heading"><span className="eyebrow">FOCUSED CARE</span><h2>Care designed around your life</h2><p>Clear plans, qualified guidance and practical follow-upsâ€”without the waiting room.</p></div>
+          <div className="section-heading"><span className="eyebrow">FOCUSED CARE</span><h2>Care designed around your life</h2><p>Clear plans, qualified guidance and practical follow-upsÃ¢â‚¬â€without the waiting room.</p></div>
           <div className="service-grid">
             <article className="service-card green-card">
               <div><span className="service-number">01</span><h3>Weight management</h3><p>Build sustainable habits with nutrition, lifestyle guidance and doctor-led review where required.</p><ul><li>Initial health assessment</li><li>Personalised habit guidance</li><li>Progress tracking</li></ul><Link href="/doctors?q=Weight%20Management">Meet specialists <ArrowRight size={16} /></Link></div>
@@ -42,7 +42,20 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
+      <section className="section bmi-discovery-section" aria-labelledby="bmi-discovery-title">
+        <div className="container bmi-discovery-card">
+          <div className="bmi-discovery-copy">
+            <span className="eyebrow">FREE HEALTH TOOL</span>
+            <h2 id="bmi-discovery-title">Check your BMI in seconds</h2>
+            <p>Know your BMI, healthy weight range and ideal target weight.</p>
+            <Link className="btn btn-primary" href="/bmi-calculator">Calculate BMI <ArrowRight size={17}/></Link>
+          </div>
+          <div className="bmi-discovery-visual" aria-hidden="true">
+            <div className="mini-bmi-gauge"><span><Gauge size={28}/></span><strong>22.4</strong><small>Healthy BMI</small></div>
+            <div className="target-weight-card"><Target size={21}/><span>Ideal target<strong>Personalised for you</strong></span></div>
+          </div>
+        </div>
+      </section>
       <section className="section process" id="process">
         <div className="container">
           <div className="section-heading"><span className="eyebrow">HOW IT WORKS</span><h2>Quality care in four simple steps</h2></div>
