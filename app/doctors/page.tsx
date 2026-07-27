@@ -1,44 +1,4 @@
-import DoctorCard, { Doctor } from '@/components/DoctorCard';
-import { isSupabaseConfigured, supabase } from '@/lib/supabase';
-
-const fallback: Doctor[] = [
-  { id: '1', name: 'Dr. Ananya Kulkarni', speciality: 'Weight Management', experience: 9, fee: 599, city: 'Pune', languages: ['Marathi', 'Hindi', 'English'], available: true },
-  { id: '2', name: 'Dr. Rohit Deshmukh', speciality: 'Orthopaedics', experience: 12, fee: 799, city: 'Mumbai', languages: ['Marathi', 'Hindi', 'English'], available: true },
-  { id: '3', name: 'Dr. Meera Patil', speciality: 'General Physician', experience: 8, fee: 499, city: 'Nashik', languages: ['Marathi', 'Hindi'], available: false },
-];
-
-export default async function Doctors({ searchParams }: { searchParams: Promise<{ q?: string; city?: string }> }) {
-  const filters = await searchParams;
-  let doctors = fallback.filter((doctor) => {
-    const query = filters.q?.toLowerCase();
-    const city = filters.city?.toLowerCase();
-    return (!query || doctor.name.toLowerCase().includes(query) || doctor.speciality.toLowerCase().includes(query))
-      && (!city || doctor.city.toLowerCase().includes(city));
-  });
-
-  if (isSupabaseConfigured) {
-    try {
-      let query = supabase.from('doctors').select('*').eq('active', true);
-      if (filters.q) query = query.or(`name.ilike.%${filters.q}%,speciality.ilike.%${filters.q}%`);
-      if (filters.city) query = query.ilike('city', `%${filters.city}%`);
-      const { data } = await query;
-      if (data) doctors = data as Doctor[];
-    } catch {
-      // The local catalogue keeps search useful until Supabase is connected.
-    }
-  }
-
-  return (
-    <main>
-      <section className="page-hero"><div className="container"><span className="eyebrow">FIND THE RIGHT CARE</span><h1>Doctors who listen</h1><p>Search qualified professionals by speciality or city and book a convenient online consultation.</p></div></section>
-      <section className="section"><div className="container">
-        <form className="search">
-          <input className="input" name="q" defaultValue={filters.q} placeholder="Doctor or speciality" aria-label="Doctor or speciality" />
-          <input className="input" name="city" defaultValue={filters.city} placeholder="City" aria-label="City" />
-          <button className="btn btn-primary">Search doctors</button>
-        </form>
-        {doctors.length ? <div className="grid">{doctors.map((doctor) => <DoctorCard d={doctor} key={doctor.id} />)}</div> : <div className="notice">No doctors match those filters. Try another speciality or city.</div>}
-      </div></section>
-    </main>
-  );
-}
+﻿import type {Metadata} from 'next';import DoctorCard from '@/components/DoctorCard';import {doctors} from '@/lib/data';
+export const metadata:Metadata={title:'Find Verified Doctors Online',description:'Search Arogyamax doctors by speciality, city, symptom, experience, fee and availability.'};
+type Filters={q?:string;city?:string;symptom?:string;speciality?:string;availability?:string;experience?:string;maxFee?:string;rating?:string;sort?:string};
+export default async function DoctorsPage({searchParams}:{searchParams:Promise<Filters>}){const f=await searchParams;const text=(f.q||'').toLowerCase(),symptom=(f.symptom||'').toLowerCase();let results=doctors.filter(d=>(!text||d.name.toLowerCase().includes(text)||d.speciality.toLowerCase().includes(text)||d.symptoms.some(s=>s.includes(text)))&&(!f.city||d.city===f.city)&&(!f.speciality||d.speciality===f.speciality)&&(!symptom||d.symptoms.some(s=>s.includes(symptom))||d.speciality.toLowerCase().includes(symptom))&&(!f.availability||d.available)&&(!f.experience||d.experience>=Number(f.experience))&&(!f.maxFee||d.fee<=Number(f.maxFee))&&(!f.rating||d.rating>=Number(f.rating)));if(f.sort==='fee')results.sort((a,b)=>a.fee-b.fee);if(f.sort==='rating')results.sort((a,b)=>b.rating-a.rating);if(f.sort==='experience')results.sort((a,b)=>b.experience-a.experience);return <main><section className="page-hero"><div className="container"><span className="eyebrow">VERIFIED CARE NETWORK</span><h1>Find the right doctor</h1><p>Search by doctor, speciality, city or symptom, then compare availability, experience, ratings and fees.</p></div></section><section className="section doctor-search-section"><div className="container doctor-search-layout"><aside className="filter-panel card"><h2>Advanced filters</h2><form><label>Doctor or speciality<input className="input" name="q" defaultValue={f.q}/></label><label>Symptom<input className="input" name="symptom" defaultValue={f.symptom} placeholder="e.g. knee pain"/></label><label>Speciality<select name="speciality" defaultValue={f.speciality||''}><option value="">All specialities</option>{[...new Set(doctors.map(d=>d.speciality))].map(x=><option key={x}>{x}</option>)}</select></label><label>City<select name="city" defaultValue={f.city||''}><option value="">All cities</option>{[...new Set(doctors.map(d=>d.city))].map(x=><option key={x}>{x}</option>)}</select></label><div className="two"><label>Min. experience<select name="experience" defaultValue={f.experience||''}><option value="">Any</option><option value="5">5+ years</option><option value="10">10+ years</option></select></label><label>Max fee<select name="maxFee" defaultValue={f.maxFee||''}><option value="">Any</option><option value="500">₹500</option><option value="700">₹700</option><option value="900">₹900</option></select></label></div><label>Minimum rating<select name="rating" defaultValue={f.rating||''}><option value="">Any</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select></label><label className="check-row"><input type="checkbox" name="availability" value="today" defaultChecked={Boolean(f.availability)}/> Available today</label><button className="btn btn-primary">Apply filters</button></form></aside><div className="search-results"><div className="results-toolbar"><p><strong>{results.length}</strong> doctors found</p><form><input type="hidden" name="q" value={f.q||''}/><input type="hidden" name="city" value={f.city||''}/><input type="hidden" name="symptom" value={f.symptom||''}/><select name="sort" defaultValue={f.sort||''} aria-label="Sort doctors" onChange={undefined}><option value="">Recommended</option><option value="rating">Highest rated</option><option value="experience">Most experienced</option><option value="fee">Lowest fee</option></select><button className="btn btn-ghost">Sort</button></form></div>{results.length?<div className="doctor-list">{results.map(d=><DoctorCard d={d} key={d.id}/>)}</div>:<div className="notice">No doctors match these filters. Try expanding your search.</div>}</div></div></section></main>}

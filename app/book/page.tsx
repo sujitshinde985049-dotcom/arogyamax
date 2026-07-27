@@ -1,52 +1,9 @@
 'use client';
-
-import { useSearchParams } from 'next/navigation';
-import { FormEvent, Suspense, useState } from 'react';
-import { Check, LockKeyhole, MessageCircle, Stethoscope } from 'lucide-react';
-
-function BookingForm() {
-  const params = useSearchParams();
-  const [message, setMessage] = useState('');
-  const [sending, setSending] = useState(false);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSending(true);
-    setMessage('');
-    const form = event.currentTarget;
-    const body = Object.fromEntries(new FormData(form).entries());
-    try {
-      const response = await fetch('/api/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      setMessage(response.ok ? 'Your appointment request is confirmed. Our team will contact you shortly.' : 'We could not save your request. Please try again after the clinic connection is configured.');
-      if (response.ok) form.reset();
-    } catch {
-      setMessage('We could not send your request. Please check your connection and try again.');
-    } finally {
-      setSending(false);
-    }
-  }
-
-  return (
-    <form className="card form" onSubmit={submit}>
-      {message && <div className={message.startsWith('Your') ? 'notice success' : 'notice'} role="status">{message}</div>}
-      <div className="two"><input className="input" name="patient_name" placeholder="Full name" required /><input className="input" name="phone" inputMode="tel" placeholder="Mobile number" required /></div>
-      <div className="two"><input className="input" name="doctor_name" defaultValue={params.get('doctor') || ''} placeholder="Preferred doctor" /><select name="consultation_type" aria-label="Consultation type"><option>Video consultation</option><option>Audio consultation</option><option>Clinic visit</option></select></div>
-      <div className="two"><input className="input" type="date" name="appointment_date" required aria-label="Appointment date" /><input className="input" type="time" name="appointment_time" required aria-label="Appointment time" /></div>
-      <textarea name="symptoms" placeholder="Briefly describe your concern" rows={5} />
-      <label className="consent"><input type="checkbox" required /> I consent to teleconsultation and the secure processing of my information.</label>
-      <button className="btn btn-primary" disabled={sending}>{sending ? 'Sending request…' : 'Request appointment'}</button>
-    </form>
-  );
-}
-
-export default function Book() {
-  return (
-    <main>
-      <section className="page-hero"><div className="container"><span className="eyebrow">BOOK A CONSULTATION</span><h1>Care that fits your day</h1><p>Choose a convenient time and tell us what you need. Our team will confirm your appointment.</p></div></section>
-      <section className="section"><div className="container form-shell">
-        <div><span className="eyebrow">WHAT TO EXPECT</span><h2>A simple, private booking experience</h2><div className="check-list"><span><Stethoscope size={18} /> Qualified clinical guidance</span><span><MessageCircle size={18} /> Clear follow-up communication</span><span><LockKeyhole size={18} /> Secure health information</span><span><Check size={18} /> Support in local languages</span></div><div className="notice"><strong>Medical notice:</strong> This service is not for emergencies. Contact local emergency services for urgent care.</div></div>
-        <Suspense fallback={<div className="card">Loading booking form…</div>}><BookingForm /></Suspense>
-      </div></section>
-    </main>
-  );
-}
+import {useSearchParams} from 'next/navigation';import {FormEvent,Suspense,useMemo,useState} from 'react';import {CalendarDays,Check,ChevronLeft,ChevronRight,Clock,LockKeyhole,MessageCircle,ShieldCheck,Video} from 'lucide-react';
+declare global{interface Window{Razorpay?:new(options:Record<string,unknown>)=>{open:()=>void}}}
+const slots=['09:00 AM','10:30 AM','12:00 PM','02:30 PM','04:00 PM','05:30 PM','07:00 PM'];
+function BookingFlow(){const params=useSearchParams(),[dateOffset,setDateOffset]=useState(0),[slot,setSlot]=useState(''),[message,setMessage]=useState(''),[sending,setSending]=useState(false);const dates=useMemo(()=>Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+dateOffset+i);return d}),[dateOffset]);const[selectedDate,setSelectedDate]=useState(()=>new Date().toISOString().slice(0,10));async function payAndSubmit(body:Record<string,FormDataEntryValue>){const key=process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;if(!key)return submitAppointment(body);const orderResponse=await fetch('/api/payments/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:599})});if(!orderResponse.ok)return submitAppointment(body);const order=await orderResponse.json();if(!window.Razorpay){await new Promise<void>((resolve,reject)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>resolve();s.onerror=()=>reject();document.body.appendChild(s)})}new (window.Razorpay!)({key,amount:order.amount,currency:'INR',name:'Arogyamax',description:'Online consultation',order_id:order.id,handler:async(response:Record<string,string>)=>{const verified=await fetch('/api/payments/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(response)});if(verified.ok)await submitAppointment({...body,payment_status:'paid',payment_id:response.razorpay_payment_id});else{setMessage('Payment verification failed. Please contact support.');setSending(false)}},theme:{color:'#087a55'}}).open()}
+ async function submitAppointment(body:Record<string,FormDataEntryValue|string>){const{data:session}=await import('@/lib/supabase').then(({supabase})=>supabase.auth.getSession());const r=await fetch('/api/appointments',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${session.session?.access_token||''}`},body:JSON.stringify(body)});setMessage(r.ok?'Your appointment is requested. Confirmation details will be sent shortly.':'We could not complete the booking. Please try again.');setSending(false)}
+ async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!slot){setMessage('Please choose an available time slot.');return}setSending(true);setMessage('');const body=Object.fromEntries(new FormData(e.currentTarget).entries());body.appointment_date=selectedDate;body.appointment_time=slot;await payAndSubmit(body)}
+ return <form className="booking-pro card" onSubmit={submit}>{message&&<div className={message.startsWith('Your')?'notice success':'notice'} role="status">{message}</div>}<div className="booking-section"><span className="step-label">PATIENT DETAILS</span><div className="two"><input className="input" name="patient_name" placeholder="Full name" required/><input className="input" name="phone" inputMode="tel" pattern="[0-9]{10}" placeholder="10-digit mobile" required/></div><div className="two"><input className="input" type="email" name="email" placeholder="Email address" required/><input className="input" name="doctor_name" defaultValue={params.get('doctor')||''} placeholder="Preferred doctor"/></div><select name="consultation_type" defaultValue={params.get('type')||'Video consultation'}><option>Video consultation</option><option>Audio consultation</option><option>Clinic visit</option></select></div><div className="booking-section"><div className="calendar-header"><div><span className="step-label">CHOOSE DATE</span><h3>Appointment calendar</h3></div><div><button type="button" onClick={()=>setDateOffset(Math.max(0,dateOffset-7))} aria-label="Previous week"><ChevronLeft/></button><button type="button" onClick={()=>setDateOffset(dateOffset+7)} aria-label="Next week"><ChevronRight/></button></div></div><div className="date-strip">{dates.map(d=>{const value=d.toISOString().slice(0,10);return <button type="button" className={selectedDate===value?'active':''} onClick={()=>setSelectedDate(value)} key={value}><small>{d.toLocaleDateString('en-IN',{weekday:'short'})}</small><strong>{d.getDate()}</strong><span>{d.toLocaleDateString('en-IN',{month:'short'})}</span></button>})}</div><span className="field-title"><Clock size={15}/> Available time slots</span><div className="slot-grid">{slots.map(x=><button type="button" className={slot===x?'active':''} onClick={()=>setSlot(x)} key={x}>{x}</button>)}</div></div><div className="booking-section"><textarea name="symptoms" placeholder="Briefly describe your concern" rows={4}/><label className="consent"><input type="checkbox" required/> I consent to teleconsultation, secure health-data processing and appointment notifications.</label></div><button className="btn btn-primary booking-submit" disabled={sending}>{sending?'Processing…':'Continue to secure booking'}</button><div className="payment-trust"><span><ShieldCheck size={15}/> Secure payment</span><span><LockKeyhole size={15}/> Private records</span><span><Video size={15}/> Encrypted meeting link</span></div></form>}
+export default function Book(){return <main><section className="page-hero"><div className="container"><span className="eyebrow">BOOK VERIFIED CARE</span><h1>Choose a time that works for you</h1><p>Book an online or clinic consultation with secure payment and automatic confirmation.</p></div></section><section className="section"><div className="container form-shell booking-shell"><aside><span className="eyebrow">WHAT HAPPENS NEXT</span><h2>One booking, clear next steps</h2><div className="booking-benefits"><span><CalendarDays/>Instant slot request</span><span><MessageCircle/>Email and WhatsApp updates</span><span><Video/>Secure video consultation link</span><span><Check/>Prescription and follow-up in your dashboard</span></div><div className="notice"><strong>Emergency notice:</strong> Online consultation is not appropriate for emergencies.</div></aside><Suspense fallback={<div className="skeleton skeleton-card"/>}><BookingFlow/></Suspense></div></section></main>}
