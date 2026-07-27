@@ -1,0 +1,4 @@
+import type {Metadata} from 'next';
+import KneeAssessmentFlow from '@/components/KneeAssessmentFlow';
+export const metadata:Metadata={title:'Online Knee Pain Assessment',description:'Answer seven simple questions about knee pain, swelling, injury, walking, locking and clicking to understand the right type of specialist support.',keywords:['knee pain assessment','knee injury questionnaire','knee arthritis symptoms','orthopaedic consultation','knee physiotherapy'],alternates:{canonical:'/knee-assessment'},openGraph:{title:'Knee Pain Assessment | Arogya Max',description:'A guided, non-diagnostic questionnaire to help you choose the right knee pain specialist.',url:'/knee-assessment',images:[{url:'/assets/premium/knee-pain.webp',width:1536,height:1024,alt:'Arogya Max guided knee pain assessment'}]}};
+export default function KneeAssessmentPage(){return <main className="ka-page"><KneeAssessmentFlow/></main>}
