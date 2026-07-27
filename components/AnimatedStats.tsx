@@ -1,0 +1,4 @@
+﻿'use client';
+import {Award,HeartHandshake,ShieldCheck,Stethoscope} from 'lucide-react';import {LazyMotion,domAnimation,m,useReducedMotion} from 'framer-motion';
+const stats=[{value:'3,000+',label:'Patients supported',icon:HeartHandshake},{value:'4.9/5',label:'Patient experience',icon:Award},{value:'20+',label:'Care professionals',icon:Stethoscope},{value:'100%',label:'Private & secure',icon:ShieldCheck}];
+export default function AnimatedStats(){const reduce=useReducedMotion();return <LazyMotion features={domAnimation}><section className="trust-stats" aria-label="Arogya Max care statistics"><div className="container stats-grid">{stats.map(({value,label,icon:Icon},index)=><m.article key={label} initial={reduce?false:{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:index*.07}}><Icon/><div><strong>{value}</strong><span>{label}</span></div></m.article>)}</div></section></LazyMotion>}
