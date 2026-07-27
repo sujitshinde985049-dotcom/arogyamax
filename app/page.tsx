@@ -1,88 +1,16 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, CalendarCheck, Check, Gauge, ShieldCheck, Stethoscope, Target } from 'lucide-react';
-import DoctorCard, { Doctor } from '@/components/DoctorCard';
-import { supabase } from '@/lib/supabase';
-import PremiumHero from '@/components/PremiumHero';
-
-const fallback: Doctor[] = [
-  { id: '1', name: 'Dr. Ananya Kulkarni', speciality: 'Weight Management', experience: 9, fee: 599, city: 'Pune', languages: ['Marathi', 'Hindi', 'English'], available: true },
-  { id: '2', name: 'Dr. Rohit Deshmukh', speciality: 'Orthopaedics', experience: 12, fee: 799, city: 'Mumbai', languages: ['Marathi', 'Hindi', 'English'], available: true },
-  { id: '3', name: 'Dr. Meera Patil', speciality: 'General Physician', experience: 8, fee: 499, city: 'Nashik', languages: ['Marathi', 'Hindi'], available: false },
-];
-
-async function featuredDoctors() {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return fallback;
-  try {
-    const { data } = await supabase.from('doctors').select('*').eq('active', true).limit(3);
-    return data?.length ? data as Doctor[] : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-export default async function Home() {
-  const doctors = await featuredDoctors();
-  return (
-    <main>
-      <PremiumHero />
-
-      <section className="section" id="services">
-        <div className="container">
-          <div className="section-heading"><span className="eyebrow">FOCUSED CARE</span><h2>Care designed around your life</h2><p>Clear plans, qualified guidance and practical follow-upsÃ¢â‚¬â€without the waiting room.</p></div>
-          <div className="service-grid">
-            <article className="service-card green-card">
-              <div><span className="service-number">01</span><h3>Weight management</h3><p>Build sustainable habits with nutrition, lifestyle guidance and doctor-led review where required.</p><ul><li>Initial health assessment</li><li>Personalised habit guidance</li><li>Progress tracking</li></ul><Link href="/doctors?q=Weight%20Management">Meet specialists <ArrowRight size={16} /></Link></div>
-              <Image src="/assets/weight-management.jpg" alt="Weight management consultation" width={300} height={420} />
-            </article>
-            <article className="service-card blue-card">
-              <div><span className="service-number">02</span><h3>Knee pain care</h3><p>Understand common knee concerns with mobility assessment, red-flag screening and next-step guidance.</p><ul><li>Pain history review</li><li>Mobility assessment</li><li>Exercise and follow-up plan</li></ul><Link href="/doctors?q=Orthopaedics">Meet specialists <ArrowRight size={16} /></Link></div>
-              <Image src="/assets/knee-pain.jpg" alt="Knee pain consultation" width={300} height={420} />
-            </article>
-          </div>
-        </div>
-      </section>
-      <section className="section bmi-discovery-section" aria-labelledby="bmi-discovery-title">
-        <div className="container bmi-discovery-card">
-          <div className="bmi-discovery-copy">
-            <span className="eyebrow">FREE HEALTH TOOL</span>
-            <h2 id="bmi-discovery-title">Check your BMI in seconds</h2>
-            <p>Know your BMI, healthy weight range and ideal target weight.</p>
-            <Link className="btn btn-primary" href="/bmi-calculator">Calculate BMI <ArrowRight size={17}/></Link>
-          </div>
-          <div className="bmi-discovery-visual" aria-hidden="true">
-            <div className="mini-bmi-gauge"><span><Gauge size={28}/></span><strong>22.4</strong><small>Healthy BMI</small></div>
-            <div className="target-weight-card"><Target size={21}/><span>Ideal target<strong>Personalised for you</strong></span></div>
-          </div>
-        </div>
-      </section>
-      <section className="section process" id="process">
-        <div className="container">
-          <div className="section-heading"><span className="eyebrow">HOW IT WORKS</span><h2>Quality care in four simple steps</h2></div>
-          <div className="steps">
-            <article><span>1</span><CalendarCheck /><h3>Choose a slot</h3><p>Select a doctor and a convenient consultation time.</p></article>
-            <article><span>2</span><ShieldCheck /><h3>Share details</h3><p>Tell us about your concern through our secure form.</p></article>
-            <article><span>3</span><Stethoscope /><h3>Consult online</h3><p>Connect with your doctor from the comfort of home.</p></article>
-            <article><span>4</span><Check /><h3>Follow your plan</h3><p>Receive guidance and an easy-to-follow care plan.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="about">
-        <div className="container care-banner">
-          <div><span className="eyebrow light">CARE AT HOME</span><h2>Professional consultation without the waiting room</h2><p>Designed for busy families who want convenient access to structured, trustworthy healthcare guidance.</p><div className="check-list"><span><Check size={16} /> Marathi, Hindi & English support</span><span><Check size={16} /> Consultation from home</span><span><Check size={16} /> Simple follow-up communication</span></div><Link className="btn btn-light" href="/book">Start consultation</Link></div>
-          <Image src="/assets/video-consultation.jpg" alt="Doctor providing an online consultation" width={600} height={400} />
-        </div>
-      </section>
-
-      <section className="section doctors-preview">
-        <div className="container">
-          <div className="section-heading row-heading"><div><span className="eyebrow">TRUSTED PROFESSIONALS</span><h2>Doctors available online</h2></div><Link href="/doctors" className="text-link">View all doctors <ArrowRight size={17} /></Link></div>
-          <div className="grid">{doctors.map((doctor) => <DoctorCard d={doctor} key={doctor.id} />)}</div>
-        </div>
-      </section>
-
-      <section className="section final-cta"><div className="container"><div><span className="eyebrow light">YOUR HEALTH, YOUR TIME</span><h2>Ready to take the first step?</h2><p>Book a consultation in a few minutes. Our team will help you from there.</p></div><Link className="btn btn-light" href="/book">Book consultation <ArrowRight size={17} /></Link></div></section>
-    </main>
-  );
-}
+import Image from 'next/image';import Link from 'next/link';import {ArrowRight,CalendarCheck,Check,Gauge,HeartPulse,ShieldCheck,Stethoscope,Target} from 'lucide-react';import DoctorCard,{Doctor} from '@/components/DoctorCard';import {supabase} from '@/lib/supabase';import PremiumHero from '@/components/PremiumHero';
+const fallback:Doctor[]=[
+{id:'1',slug:'dr-ananya-kulkarni',name:'Dr. Ananya Kulkarni',speciality:'Weight Management',experience:9,fee:599,city:'Pune',languages:['Marathi','Hindi','English'],available:true,rating:4.9,reviews:184},
+{id:'2',slug:'dr-rohit-deshmukh',name:'Dr. Rohit Deshmukh',speciality:'Orthopaedics',experience:12,fee:799,city:'Mumbai',languages:['Marathi','Hindi','English'],available:true,rating:4.8,reviews:231},
+{id:'3',slug:'dr-meera-patil',name:'Dr. Meera Patil',speciality:'General Physician',experience:8,fee:499,city:'Nashik',languages:['Marathi','Hindi'],available:false,rating:4.9,reviews:147},
+{id:'5',name:'Ms. Kavya Joshi',speciality:'Clinical Nutritionist',experience:7,fee:499,city:'Pune',languages:['Marathi','Hindi','English'],available:true,rating:4.8,reviews:112},
+{id:'6',name:'Mr. Aditya More',speciality:'Physiotherapist',experience:10,fee:549,city:'Mumbai',languages:['Marathi','Hindi','English'],available:true,rating:4.9,reviews:165}];
+const focusSpecialities=['Weight Management','Clinical Nutritionist','General Physician','Orthopaedics','Physiotherapist'];
+async function featuredDoctors(){if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)return fallback;try{const{data}=await supabase.from('doctors').select('*').eq('active',true).in('speciality',focusSpecialities).limit(5);return data?.length?data as Doctor[]:fallback}catch{return fallback}}
+export default async function Home(){const doctors=await featuredDoctors();return <main><PremiumHero/>
+<section className="section bmi-focus-section" aria-labelledby="bmi-focus-title"><div className="container bmi-discovery-card"><div className="bmi-discovery-copy"><span className="eyebrow">WEIGHT LOSS HEALTH TOOL</span><h2 id="bmi-focus-title">Know Your BMI and Healthy Weight Range</h2><p>Calculate your current BMI, ideal healthy weight range and how much weight you may need to lose or gain.</p><Link className="btn btn-primary" href="/bmi-calculator">Calculate My BMI <ArrowRight/></Link></div><div className="bmi-discovery-visual" aria-hidden="true"><div className="mini-bmi-gauge"><span><Gauge/></span><strong>22.4</strong><small>Healthy BMI</small></div><div className="target-weight-card"><Target/><span>Healthy range<strong>Personalised estimate</strong></span></div></div></div></section>
+<section className="section knee-assessment-section"><div className="container knee-assessment-card"><div className="knee-assessment-visual"><Image src="/assets/knee-pain.jpg" width={520} height={400} alt="Indian adult receiving knee pain guidance"/></div><div><span className="eyebrow">GUIDED KNEE CHECK</span><h2>Understand Your Knee Pain</h2><p>Answer a few simple questions to understand your symptoms and find the right specialist.</p><div className="knee-check-points"><span><Check/>Pain and mobility pattern</span><span><Check/>Warning-sign screening</span><span><Check/>Right specialist guidance</span></div><Link className="btn btn-primary" href="/knee-pain#assessment">Start Knee Pain Assessment <ArrowRight/></Link></div></div></section>
+<section className="section process" id="process"><div className="container"><div className="section-heading"><span className="eyebrow">HOW IT WORKS</span><h2>Focused care in four simple steps</h2><p>The same clear process for both healthy weight and pain-free movement.</p></div><div className="steps"><article><span>1</span><CalendarCheck/><h3>Choose your care</h3><p>Select Weight Loss or Knee Pain consultation.</p></article><article><span>2</span><ShieldCheck/><h3>Share your details</h3><p>Complete a secure assessment before your session.</p></article><article><span>3</span><Stethoscope/><h3>Consult online</h3><p>Talk with the right doctor or care professional.</p></article><article><span>4</span><Check/><h3>Follow your plan</h3><p>Use your diet, exercise and follow-up guidance.</p></article></div></div></section>
+<section className="section" id="about"><div className="container care-banner"><div><span className="eyebrow light">HEALTHY WEIGHT. PAIN-FREE MOVEMENT.</span><h2>Two focused care journeys, one supportive team</h2><p>Practical online care for sustainable weight management and better knee movement, with clear follow-up when you need it.</p><div className="check-list"><span><Check/>Diet and lifestyle guidance</span><span><Check/>Exercise and physiotherapy support</span><span><Check/>Doctor-led clinical review</span></div><div className="dual-banner-actions"><Link className="btn btn-light" href="/weight-loss">Weight Loss Care</Link><Link className="btn btn-light" href="/knee-pain">Knee Pain Care</Link></div></div><Image src="/assets/video-consultation.jpg" alt="Online Arogya Max consultation" width={600} height={400}/></div></section>
+<section className="section doctors-preview"><div className="container"><div className="section-heading row-heading"><div><span className="eyebrow">FOCUSED CARE TEAM</span><h2>Professionals for weight and knee care</h2><p>Weight management doctors, nutritionists, general physicians, orthopaedic doctors and physiotherapists.</p></div><Link href="/doctors" className="text-link">View care team <ArrowRight/></Link></div><div className="focused-doctor-grid">{doctors.map(d=><DoctorCard d={d} key={d.id}/>)}</div></div></section>
+<section className="section final-cta"><div className="container"><div><span className="eyebrow light">START YOUR CARE JOURNEY</span><h2>Healthy Weight. Pain-Free Movement.</h2><p>Choose the support you need today.</p></div><div className="final-dual-actions"><Link className="btn btn-light" href="/weight-loss">Start Weight Loss Consultation</Link><Link className="btn btn-light" href="/knee-pain">Get Knee Pain Consultation</Link></div></div></section></main>}
