@@ -1,53 +1,5 @@
-﻿'use client';
-
-import Image from 'next/image';
-import Link from 'next/link';
-import {BadgeCheck,CheckCircle2,MapPin,MessageCircle,Search,ShieldCheck,Star,Stethoscope,Video} from 'lucide-react';
-import {animate,domAnimation,LazyMotion,m,useInView,useReducedMotion} from 'framer-motion';
-import {useEffect,useRef,useState} from 'react';
-
-function AnimatedNumber({to,suffix='' ,decimals=0}:{to:number;suffix?:string;decimals?:number}){
-  const ref=useRef<HTMLSpanElement>(null);const inView=useInView(ref,{once:true,margin:'-30px'});const[value,setValue]=useState(0);const reduce=useReducedMotion();
-  useEffect(()=>{if(!inView)return;if(reduce){setValue(to);return}const controls=animate(0,to,{duration:1.35,ease:'easeOut',onUpdate:setValue});return()=>controls.stop()},[inView,reduce,to]);
-  return <span ref={ref}>{value.toFixed(decimals)}{suffix}</span>
-}
-
-export default function PremiumHero(){
-  const reduce=useReducedMotion();
-  const rise={initial:{opacity:0,y:22},animate:{opacity:1,y:0}};
-  return <LazyMotion features={domAnimation}><section className="premium-hero" id="home">
-    <div className="hero-glow hero-glow-one"/><div className="hero-glow hero-glow-two"/>
-    <div className="container premium-hero-grid">
-      <m.div className="premium-hero-copy" initial={reduce?false:"initial"} animate="animate" transition={{staggerChildren:.09}}>
-        <m.div className="hero-trust-pill" variants={rise} transition={{duration:.5}}><span><ShieldCheck size={15}/></span> Trusted digital healthcare for Indian families</m.div>
-        <m.h1 variants={rise} transition={{duration:.58}}>Healthcare that puts<br/><em>your family first.</em></m.h1>
-        <m.p variants={rise} transition={{duration:.58}}>Connect with verified doctors, understand your symptoms and book trusted careâ€”all from the comfort of home.</m.p>
-        <m.form action="/doctors" className="premium-search" variants={rise} transition={{duration:.58}}>
-          <Search size={22}/><label className="sr-only" htmlFor="hero-search">Search doctor, symptom or disease</label><input id="hero-search" name="q" placeholder="Search doctor, symptom or disease" autoComplete="off"/><span className="search-divider"/><MapPin size={18}/><input className="hero-city-input" name="city" placeholder="City" aria-label="City"/><button type="submit">Search</button>
-        </m.form>
-        <m.div className="popular-searches" variants={rise}><span>Popular:</span>{['General Physician','Knee pain','Weight management'].map(x=><Link href={`/doctors?q=${encodeURIComponent(x)}`} key={x}>{x}</Link>)}</m.div>
-        <m.div className="hero-social-proof" variants={rise} transition={{duration:.58}}>
-          <div className="patient-avatars"><Image src="/assets/hero-indian-couple.jpg" width={38} height={38} alt="Arogyamax patient"/><Image src="/assets/weight-management.jpg" width={38} height={38} alt="Arogyamax patient"/><Image src="/assets/knee-pain.jpg" width={38} height={38} alt="Arogyamax patient"/></div>
-          <div><strong>Trusted by 3,000+ patients</strong><span><Star size={13} fill="currentColor"/> 4.9 average patient rating</span></div>
-        </m.div>
-      </m.div>
-
-      <m.div className="premium-hero-visual" initial={reduce?false:{opacity:0,scale:.97,x:22}} animate={{opacity:1,scale:1,x:0}} transition={{duration:.75,ease:[.22,1,.36,1]}}>
-        <div className="hero-image-shell"><Image src="/assets/hero-indian-couple.jpg" alt="Healthy Indian family supported by Arogyamax doctors" fill priority fetchPriority="high" quality={88} sizes="(max-width: 900px) 92vw, 46vw"/></div>
-        <m.div className="verified-doctor-card glass-card" animate={reduce?undefined:{y:[0,-7,0]}} transition={{duration:4.6,repeat:Infinity,ease:'easeInOut'}}><span className="doctor-mini-photo"><Image src="/assets/video-consultation.jpg" alt="Arogyamax verified Indian doctor" fill sizes="54px"/></span><div><strong><BadgeCheck size={15}/> Verified Doctors</strong><small>Qualified care professionals</small></div></m.div>
-        <m.div className="available-care-card glass-card" animate={reduce?undefined:{y:[0,6,0]}} transition={{duration:5.2,repeat:Infinity,ease:'easeInOut',delay:.4}}><span className="live-dot"/><div><strong>Doctors available now</strong><small>Average response under 10 min</small></div><Video size={19}/></m.div>
-        <Link className="hero-whatsapp-card" href="https://wa.me/919999999999?text=Hello%20Arogyamax%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer"><MessageCircle size={20}/><span><strong>Need help?</strong><small>Chat on WhatsApp</small></span></Link>
-        <div className="visual-seal"><Stethoscope/><span>Arogyamax<br/><strong>Care Network</strong></span></div>
-      </m.div>
-    </div>
-
-    <div className="container hero-stat-bar">
-      <m.article initial={reduce?false:{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><strong><AnimatedNumber to={3000} suffix="+"/></strong><span>Patients trust Arogyamax</span></m.article>
-      <m.article initial={reduce?false:{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:.08}}><strong><AnimatedNumber to={50} suffix="+"/></strong><span>Verified care professionals</span></m.article>
-      <m.article initial={reduce?false:{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:.16}}><strong><AnimatedNumber to={4.9} suffix="/5" decimals={1}/></strong><span>Average patient rating</span></m.article>
-      <m.article initial={reduce?false:{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:.24}}><strong><CheckCircle2/> 100%</strong><span>Private and secure</span></m.article>
-    </div>
-  </section></LazyMotion>
-}
-
-
+'use client';
+import Image from 'next/image';import Link from 'next/link';import {Activity,ArrowRight,Check,HeartPulse,MessageCircle,Scale,ShieldCheck,Stethoscope} from 'lucide-react';import {domAnimation,LazyMotion,m,useReducedMotion} from 'framer-motion';
+const weightBenefits=['BMI assessment','Personalised diet plan','Lifestyle guidance','Doctor consultation','Follow-up tracking','Medicines only when clinically required'];
+const kneeBenefits=['Knee pain assessment','Arthritis and injury support','Physiotherapy guidance','Exercise plan','Specialist consultation','In-person referral when required'];
+export default function PremiumHero(){const reduce=useReducedMotion();const rise={initial:{opacity:0,y:18},animate:{opacity:1,y:0}};return <LazyMotion features={domAnimation}><section className="core-hero" id="home"><div className="hero-glow hero-glow-one"/><div className="container core-hero-grid"><m.div className="core-hero-copy" initial={reduce?false:'initial'} animate="animate" transition={{staggerChildren:.08}}><m.div className="hero-trust-pill" variants={rise}><span><ShieldCheck size={15}/></span>Arogya Max — Weight Loss & Knee Pain Care, Online</m.div><m.p className="core-tagline" variants={rise}>Healthy Weight. Pain-Free Movement.</m.p><m.h1 variants={rise}>Lose Weight Safely.<br/><em>Move Without Knee Pain.</em></m.h1><m.p className="core-hero-subtitle" variants={rise}>Get expert online consultation for personalised weight management and knee pain care, with diet guidance, exercise support and follow-up plans.</m.p><m.div className="core-hero-actions" variants={rise}><Link className="btn btn-primary" href="/weight-loss">Start Weight Loss Consultation <ArrowRight size={17}/></Link><Link className="btn btn-secondary" href="/knee-pain">Get Knee Pain Consultation</Link><Link className="core-text-cta" href="/bmi-calculator"><Scale size={16}/> Check Your BMI</Link><a className="core-text-cta whatsapp" href="https://wa.me/919999999999?text=Hello%20Arogya%20Max%2C%20I%20need%20consultation%20support." target="_blank" rel="noopener noreferrer"><MessageCircle size={16}/> Chat on WhatsApp</a></m.div><m.div className="core-trust-row" variants={rise}><span><Check/>Personalised plans</span><span><Check/>Qualified care team</span><span><Check/>Regular follow-ups</span></m.div></m.div><m.div className="core-hero-visual" initial={reduce?false:{opacity:0,x:20,scale:.98}} animate={{opacity:1,x:0,scale:1}} transition={{duration:.7}}><div className="core-family-image"><Image src="/assets/hero-indian-couple.jpg" fill priority fetchPriority="high" quality={88} sizes="(max-width:900px) 92vw,46vw" alt="Indian family supported with healthy weight and knee pain care"/></div><m.div className="core-visual-card weight" animate={reduce?undefined:{y:[0,-6,0]}} transition={{duration:4.5,repeat:Infinity}}><Scale/><span><strong>Weight Loss Care</strong>Diet, lifestyle & doctor support</span></m.div><m.div className="core-visual-card knee" animate={reduce?undefined:{y:[0,6,0]}} transition={{duration:5,repeat:Infinity}}><Activity/><span><strong>Knee Pain Care</strong>Assessment, exercise & referral</span></m.div><div className="core-doctor-badge"><Stethoscope/><span>Online care plans<br/><strong>built around you</strong></span></div></m.div></div><div className="container core-service-pair" id="services"><m.article className="core-service-card weight" initial={reduce?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><div className="core-service-heading"><span><Scale/></span><div><small>CORE SERVICE 01</small><h2>Weight Loss Consultation</h2></div></div><ul>{weightBenefits.map(x=><li key={x}><Check/>{x}</li>)}</ul><Link href="/weight-loss">Explore Weight Loss Care <ArrowRight/></Link></m.article><m.article className="core-service-card knee" initial={reduce?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:.08}}><div className="core-service-heading"><span><HeartPulse/></span><div><small>CORE SERVICE 02</small><h2>Knee Pain Consultation</h2></div></div><ul>{kneeBenefits.map(x=><li key={x}><Check/>{x}</li>)}</ul><Link href="/knee-pain">Explore Knee Pain Care <ArrowRight/></Link></m.article></div></section></LazyMotion>}
