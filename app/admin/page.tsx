@@ -1,39 +1,12 @@
 ﻿'use client';
-
-import { FormEvent, useState } from 'react';
-
-export default function Admin() {
-  const [message, setMessage] = useState('');
-
-  async function addDoctor(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const fields = new FormData(form);
-    const body = {
-      name: fields.get('name'), speciality: fields.get('speciality'), city: fields.get('city'),
-      experience: Number(fields.get('experience')), fee: Number(fields.get('fee')),
-      languages: String(fields.get('languages')).split(',').map((item) => item.trim()).filter(Boolean),
-      active: true, available: true, image_url: fields.get('image_url'),
-    };
-    const response = await fetch('/api/doctors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    setMessage(response.ok ? 'Doctor added successfully.' : 'Could not add the doctor. Check the Supabase connection.');
-    if (response.ok) form.reset();
-  }
-
-  return (
-    <main>
-      <section className="page-hero"><div className="container"><span className="eyebrow">AROGYAMAX ADMIN</span><h1>Add a doctor</h1><p>Publish a new professional profile to the live doctor directory.</p></div></section>
-      <section className="section"><div className="container" style={{ maxWidth: 820 }}>
-        <div className="notice">Protect this page with authentication and role-based access before a public launch.</div>
-        {message && <p role="status">{message}</p>}
-        <form className="card form" onSubmit={addDoctor}>
-          <div className="two"><input className="input" name="name" placeholder="Doctor name" required /><input className="input" name="speciality" placeholder="Speciality" required /></div>
-          <div className="two"><input className="input" name="city" placeholder="City" required /><input className="input" name="languages" placeholder="Marathi, Hindi, English" required /></div>
-          <div className="two"><input className="input" type="number" min="0" name="experience" placeholder="Years of experience" required /><input className="input" type="number" min="0" name="fee" placeholder="Consultation fee" required /></div>
-          <input className="input" name="image_url" type="url" placeholder="Profile image URL (optional)" />
-          <button className="btn btn-primary">Add doctor</button>
-        </form>
-      </div></section>
-    </main>
-  );
-}
+import {FormEvent,useEffect,useState} from 'react';
+import {CalendarCheck,ShieldCheck,Stethoscope,Users} from 'lucide-react';
+import AuthGate from '@/components/AuthGate';
+import {supabase} from '@/lib/supabase';
+type Counts={doctors:number;appointments:number;patients:number;orders:number};
+function AdminHome(){
+ const[counts,setCounts]=useState<Counts>({doctors:0,appointments:0,patients:0,orders:0});const[message,setMessage]=useState('');
+ useEffect(()=>{Promise.all([supabase.from('doctors').select('*',{count:'exact',head:true}),supabase.from('appointments').select('*',{count:'exact',head:true}),supabase.from('profiles').select('*',{count:'exact',head:true}),supabase.from('medicine_orders').select('*',{count:'exact',head:true})]).then(([d,a,p,o])=>setCounts({doctors:d.count||0,appointments:a.count||0,patients:p.count||0,orders:o.count||0}))},[]);
+ async function add(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const body={name:f.get('name'),speciality:f.get('speciality'),city:f.get('city'),experience:Number(f.get('experience')),fee:Number(f.get('fee')),languages:String(f.get('languages')).split(',').map(x=>x.trim()),active:true,available:true,image_url:f.get('image_url')};const{data:session}=await supabase.auth.getSession();const r=await fetch('/api/doctors',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${session.session?.access_token||''}`},body:JSON.stringify(body)});setMessage(r.ok?'Doctor added successfully.':'Could not add doctor.');if(r.ok)e.currentTarget.reset()}
+ return <><div className="dashboard-header"><div><span className="eyebrow">SECURE OPERATIONS</span><h1>Administration dashboard</h1><p>Role-protected operational controls and healthcare network management.</p></div><span className="security-chip"><ShieldCheck/> Admin access verified</span></div><div className="dashboard-stats four"><article><Stethoscope/><span>Doctors</span><strong>{counts.doctors}</strong></article><article><CalendarCheck/><span>Appointments</span><strong>{counts.appointments}</strong></article><article><Users/><span>Patients</span><strong>{counts.patients}</strong></article><article><ShieldCheck/><span>Medicine orders</span><strong>{counts.orders}</strong></article></div><div className="dashboard-grid"><section className="card dashboard-panel wide"><div className="panel-heading"><h2>Add verified doctor</h2><span>Profiles publish to search</span></div><form className="form" onSubmit={add}><div className="two"><input className="input" name="name" placeholder="Doctor name" required/><input className="input" name="speciality" placeholder="Speciality" required/></div><div className="two"><input className="input" name="city" placeholder="City" required/><input className="input" name="languages" placeholder="Marathi, Hindi, English" required/></div><div className="two"><input className="input" type="number" name="experience" placeholder="Experience" required/><input className="input" type="number" name="fee" placeholder="Fee" required/></div><input className="input" name="image_url" type="url" placeholder="Profile image URL"/>{message&&<div className="notice">{message}</div>}<button className="btn btn-primary">Add verified doctor</button></form></section></div></>}
+export default function Admin(){return <main className="dashboard-page"><div className="container"><AuthGate role="admin">{()=> <AdminHome/>}</AuthGate></div></main>}

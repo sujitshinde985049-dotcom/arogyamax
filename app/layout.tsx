@@ -1,35 +1,9 @@
-import type { Metadata } from 'next';
+import type {Metadata} from 'next';
 import Link from 'next/link';
 import './globals.css';
 import Header from '@/components/Header';
-
-export const metadata: Metadata = {
-  title: 'Arogyamax | Personalised Online Healthcare',
-  description: 'Consult trusted doctors online for weight management, knee pain and everyday health concerns.',
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>
-        <Header />
-        {children}
-        <footer className="footer" id="contact">
-          <div className="container footer-grid">
-            <div>
-              <Link href="/" className="brand footer-brand">
-                <span className="brand-mark">A</span>
-                <span><strong>Arogyamax</strong><small>Care. Consult. Cure.</small></span>
-              </Link>
-              <p>Digital-first care for healthier Indian families.</p>
-            </div>
-            <div><h4>Care</h4><Link href="/doctors">Find doctors</Link><Link href="/book">Book consultation</Link><Link href="/#services">Our services</Link></div>
-            <div><h4>Company</h4><Link href="/#process">How it works</Link><Link href="/#about">About</Link><Link href="/admin">Admin</Link></div>
-            <div><h4>Important</h4><p>Teleconsultation is not for emergencies. Contact local emergency services for urgent care.</p></div>
-          </div>
-          <div className="container footer-bottom">© {new Date().getFullYear()} Arogyamax. All rights reserved.</div>
-        </footer>
-      </body>
-    </html>
-  );
-}
+import WhatsAppButton from '@/components/WhatsAppButton';
+import Analytics from '@/components/Analytics';
+export const metadata:Metadata={metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||'https://arogyamax.in'),title:{default:'Arogyamax | Trusted Digital Healthcare',template:'%s | Arogyamax'},description:'Consult verified doctors, book lab tests, manage prescriptions and access personalised digital healthcare across India.',keywords:['online doctor consultation India','Arogyamax','book lab tests','BMI calculator','digital healthcare'],robots:{index:true,follow:true},openGraph:{type:'website',siteName:'Arogyamax',title:'Arogyamax | Trusted Digital Healthcare',description:'Verified doctors and connected healthcare, built around your life.'},twitter:{card:'summary_large_image'}};
+const medicalSchema={'@context':'https://schema.org','@type':'MedicalOrganization',name:'Arogyamax',url:process.env.NEXT_PUBLIC_SITE_URL||'https://arogyamax.in',medicalSpecialty:['PrimaryCare','Orthopedic','Dermatology'],areaServed:{'@type':'Country',name:'India'},availableService:[{'@type':'MedicalProcedure',name:'Online doctor consultation'},{'@type':'DiagnosticProcedure',name:'Diagnostic lab test booking'}]};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a><Header/><div id="main-content">{children}</div><WhatsAppButton/><footer className="footer" id="contact"><div className="container footer-grid"><div><Link href="/" className="brand footer-brand"><span className="brand-mark">A</span><span><strong>Arogyamax</strong><small>Care. Consult. Cure.</small></span></Link><p>Connected, digital-first care for healthier Indian families.</p></div><div><h4>Care</h4><Link href="/doctors">Find doctors</Link><Link href="/labs">Book lab tests</Link><Link href="/medicines">Medicines</Link><Link href="/book">Book consultation</Link></div><div><h4>Health tools</h4><Link href="/symptom-checker">Symptom checker</Link><Link href="/bmi-calculator">BMI Calculator</Link><Link href="/health-calculators">Health calculators</Link><Link href="/blog">Health blog</Link></div><div><h4>Important</h4><p>Teleconsultation is not for emergencies. Contact local emergency services for urgent care.</p><Link href="/admin">Secure admin</Link></div></div><div className="container footer-bottom">© {new Date().getFullYear()} Arogyamax. All rights reserved.</div></footer><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(medicalSchema)}}/><Analytics/></body></html>}

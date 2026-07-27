@@ -1,0 +1,3 @@
+﻿import type { Metadata } from 'next';
+export const metadata: Metadata = { title: 'Premium BMI Calculator | Arogyamax', description: 'Calculate your BMI, healthy weight range, BMR, daily calories and hydration target with personalised health guidance from Arogyamax.', keywords: ['BMI calculator','healthy weight calculator','BMR calculator','Arogyamax','weight management India'], alternates: { canonical: '/bmi-calculator' }, openGraph: { title: 'Premium BMI Calculator | Arogyamax', description: 'Understand your BMI, healthy weight range, calorie needs and hydration target in minutes.', type: 'website' } };
+export default function Layout({children}:{children:React.ReactNode}) { return children; }

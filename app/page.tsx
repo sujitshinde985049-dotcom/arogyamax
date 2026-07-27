@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CalendarCheck, Check, Languages, LockKeyhole, MessageCircle, ShieldCheck, Stethoscope } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Check, Gauge, ShieldCheck, Stethoscope, Target } from 'lucide-react';
 import DoctorCard, { Doctor } from '@/components/DoctorCard';
 import { supabase } from '@/lib/supabase';
+import PremiumHero from '@/components/PremiumHero';
 
 const fallback: Doctor[] = [
   { id: '1', name: 'Dr. Ananya Kulkarni', speciality: 'Weight Management', experience: 9, fee: 599, city: 'Pune', languages: ['Marathi', 'Hindi', 'English'], available: true },
@@ -24,35 +25,11 @@ export default async function Home() {
   const doctors = await featuredDoctors();
   return (
     <main>
-      <section className="hero" id="home">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow">ONLINE HEALTH CONSULTATION</span>
-            <h1>Better health,<br /><em>closer than ever.</em></h1>
-            <p>Personalised support for weight management, knee pain and everyday health concerns—wherever you are.</p>
-            <div className="hero-actions">
-              <Link className="btn btn-primary" href="/book">Book consultation <ArrowRight size={17} /></Link>
-              <Link className="btn btn-secondary" href="/doctors">Find a doctor</Link>
-            </div>
-            <div className="trust-row"><span><Check size={15} /> Secure & private</span><span><Check size={15} /> Indian care team</span><span><Check size={15} /> Easy follow-ups</span></div>
-          </div>
-          <div className="hero-visual">
-            <div className="image-frame"><Image src="/assets/hero-indian-couple.jpg" alt="Indian couple enjoying a healthy lifestyle" fill priority sizes="(max-width: 900px) 92vw, 42vw" /></div>
-            <div className="floating-card"><strong>1000+</strong><span>consultations supported</span></div>
-            <div className="pulse-card"><i /> Doctors available online</div>
-          </div>
-        </div>
-        <div className="container feature-strip">
-          <article><MessageCircle /><div><strong>Easy consultation</strong><span>Video, audio or chat</span></div></article>
-          <article><Stethoscope /><div><strong>Verified doctors</strong><span>Care you can trust</span></div></article>
-          <article><LockKeyhole /><div><strong>Secure records</strong><span>Privacy-first workflow</span></div></article>
-          <article><Languages /><div><strong>Local languages</strong><span>Marathi, Hindi & English</span></div></article>
-        </div>
-      </section>
+      <PremiumHero />
 
       <section className="section" id="services">
         <div className="container">
-          <div className="section-heading"><span className="eyebrow">FOCUSED CARE</span><h2>Care designed around your life</h2><p>Clear plans, qualified guidance and practical follow-ups—without the waiting room.</p></div>
+          <div className="section-heading"><span className="eyebrow">FOCUSED CARE</span><h2>Care designed around your life</h2><p>Clear plans, qualified guidance and practical follow-upsÃ¢â‚¬â€without the waiting room.</p></div>
           <div className="service-grid">
             <article className="service-card green-card">
               <div><span className="service-number">01</span><h3>Weight management</h3><p>Build sustainable habits with nutrition, lifestyle guidance and doctor-led review where required.</p><ul><li>Initial health assessment</li><li>Personalised habit guidance</li><li>Progress tracking</li></ul><Link href="/doctors?q=Weight%20Management">Meet specialists <ArrowRight size={16} /></Link></div>
@@ -65,7 +42,20 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
+      <section className="section bmi-discovery-section" aria-labelledby="bmi-discovery-title">
+        <div className="container bmi-discovery-card">
+          <div className="bmi-discovery-copy">
+            <span className="eyebrow">FREE HEALTH TOOL</span>
+            <h2 id="bmi-discovery-title">Check your BMI in seconds</h2>
+            <p>Know your BMI, healthy weight range and ideal target weight.</p>
+            <Link className="btn btn-primary" href="/bmi-calculator">Calculate BMI <ArrowRight size={17}/></Link>
+          </div>
+          <div className="bmi-discovery-visual" aria-hidden="true">
+            <div className="mini-bmi-gauge"><span><Gauge size={28}/></span><strong>22.4</strong><small>Healthy BMI</small></div>
+            <div className="target-weight-card"><Target size={21}/><span>Ideal target<strong>Personalised for you</strong></span></div>
+          </div>
+        </div>
+      </section>
       <section className="section process" id="process">
         <div className="container">
           <div className="section-heading"><span className="eyebrow">HOW IT WORKS</span><h2>Quality care in four simple steps</h2></div>
