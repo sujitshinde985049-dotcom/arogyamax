@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
@@ -21,6 +21,7 @@ export default function Header() {
           <Link href="/#services" onClick={() => setOpen(false)}>Services</Link>
           <Link href="/#process" onClick={() => setOpen(false)}>How it works</Link>
           <Link href="/doctors" onClick={() => setOpen(false)}>Find doctors</Link>
+          <Link href="/bmi-calculator" onClick={() => setOpen(false)}>BMI calculator</Link>
           <Link href="/book" onClick={() => setOpen(false)}>Book appointment</Link>
         </nav>
         <Link className="btn btn-primary desktop-cta" href="/book">Consult now</Link>
@@ -28,3 +29,5 @@ export default function Header() {
     </header>
   );
 }
+
+
