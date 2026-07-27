@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Header(){return <header className="nav"><div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center',width:'100%'}}><Link href="/" className="brand">Arogya Max</Link><nav className="links"><Link href="/doctors">Find Doctors</Link><Link href="/book">Book Appointment</Link><Link href="/admin">Admin</Link><Link href="/book" className="btn primary">Consult Now</Link></nav></div></header>}
